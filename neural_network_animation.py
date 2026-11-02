@@ -65,7 +65,7 @@ class NeuralNetworkAnimation(Scene):
                     
                     # If this is connecting to output layer, store equation term
                     if i == len(layers)-2:
-                        term = Tex(f"w_{{{n1_idx+1}}}^{{(3)}}a_{{{n1_idx+1}}}^{{(2)}}", font_size=24)
+                        term = Text(f"w_{n1_idx+1}^(3) * a_{n1_idx+1}^(2)", font_size=24)
                         equations[n2_idx].append(term)
                 layer_edges.append(neuron_edges)
             all_edges.append(layer_edges)
@@ -75,16 +75,16 @@ class NeuralNetworkAnimation(Scene):
         for i in range(3):  # Y3, Y2, Y1
             eq_terms = VGroup()
             # Add Y_i = term
-            start_term = Tex(f"Y_{3-i} = ", font_size=28)
+            start_term = Text(f"Y_{3-i} = ", font_size=28)
             eq_terms.add(start_term)
             
             # Add summation terms
             for j in range(6):
                 if j == 0:
-                    term = Tex(f"w_{j+1}^{{(3)}}a_{j+1}^{{(2)}}", font_size=28)
+                    term = Text(f"w_{j+1}^(3) * a_{j+1}^(2)", font_size=28)
                 else:
-                    plus = Tex("+", font_size=28)
-                    term = Tex(f"w_{j+1}^{{(3)}}a_{j+1}^{{(2)}}", font_size=28)
+                    plus = Text("+", font_size=28)
+                    term = Text(f"w_{j+1}^(3) * a_{j+1}^(2)", font_size=28)
                     plus.next_to(eq_terms[-1], RIGHT, buff=0.2)
                     term.next_to(plus, RIGHT, buff=0.2)
                     eq_terms.add(plus)
@@ -242,9 +242,8 @@ class NeuralNetworkAnimation(Scene):
         
         # Create three simplified equations (one for each output)
         for i in range(3):
-            eq = Tex(
-                f"Y_{i+1}", "=", "\\sigma(", 
-                "\\sum_{j=1}^{6}", "w_j^{(3)}", "a_j^{(2)}", ")",
+            eq = Text(
+                f"Y_{i+1} = σ(∑ w_j^(3) * a_j^(2))",
                 font_size=32
             )
             simplified_equations.add(eq)
@@ -255,10 +254,10 @@ class NeuralNetworkAnimation(Scene):
 
         # Create explanation labels
         explanation = VGroup()
-        where_text = Tex("where:", font_size=28)
-        sigma_text = Tex("\\sigma = \\text{activation function}", font_size=28)
-        w_text = Tex("w_j^{(3)} = \\text{weights}", font_size=28)
-        a_text = Tex("a_j^{(2)} = \\text{hidden layer activations}", font_size=28)
+        where_text = Text("where:", font_size=28)
+        sigma_text = Text("σ = activation function", font_size=28)
+        w_text = Text("w_j^(3) = weights", font_size=28)
+        a_text = Text("a_j^(2) = hidden layer activations", font_size=28)
 
         # Position explanation text below equations
         where_text.next_to(simplified_equations, DOWN, buff=0.7)
@@ -554,9 +553,8 @@ class NeuralNetworkAnimation(Scene):
         
         # Create six simplified equations (one for each output)
         for i in range(6):
-            eq = Tex(
-                f"Y_{i+1}", "=", "\\sigma(", 
-                "\\sum_{j=1}^{12}", "w_j^{(3)}", "a_j^{(2)}", ")",
+            eq = Text(
+                f"Y_{i+1} = σ(∑ w_j^(3) * a_j^(2))",
                 font_size=24  # Smaller font size for more equations
             )
             new_simplified_equations.add(eq)
@@ -567,10 +565,10 @@ class NeuralNetworkAnimation(Scene):
 
         # Create explanation labels with smaller font
         new_explanation = VGroup()
-        where_text = Tex("where:", font_size=22)
-        sigma_text = Tex("\\sigma = \\text{activation function}", font_size=22)
-        w_text = Tex("w_j^{(3)} = \\text{weights}", font_size=22)
-        a_text = Tex("a_j^{(2)} = \\text{hidden layer activations}", font_size=22)
+        where_text = Text("where:", font_size=22)
+        sigma_text = Text("σ = activation function", font_size=22)
+        w_text = Text("w_j^(3) = weights", font_size=22)
+        a_text = Text("a_j^(2) = hidden layer activations", font_size=22)
 
         # Position explanation text
         where_text.next_to(new_simplified_equations, DOWN, buff=0.4)

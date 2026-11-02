@@ -18,15 +18,15 @@ class SatisfactionGraph(Scene):
             width=7,
             axis_config={
                 "include_tip": False,
-                "include_numbers": True,
-                "decimal_number_config": {
-                    "num_decimal_places": 0,
-                    "font_size": 20,
-                    "group_with_commas": False
-                }
             },
-            x_axis_config={"include_ticks": False},
-            y_axis_config={"include_ticks": False}
+            x_axis_config={
+                "include_ticks": False,
+                "include_numbers": False
+            },
+            y_axis_config={
+                "include_ticks": False,
+                "include_numbers": False
+            }
         )
         
         axes.scale(scale_factor)
@@ -50,12 +50,6 @@ class SatisfactionGraph(Scene):
                 stroke_opacity=0.2
             )
             grid.add(line)
-
-        # Add y-axis labels back
-        y_labels = VGroup(*[
-            Text(f"{i}%", font_size=16).next_to(axes.c2p(2005, i), LEFT, 0.2)
-            for i in range(0, 101, 20)
-        ])
 
         # Updated modern technologies
         technologies = {
@@ -128,7 +122,7 @@ class SatisfactionGraph(Scene):
             legend_entries.add(entry)
 
         # Group everything
-        entire_graph = VGroup(axes, grid, y_labels, graphs, legend_entries)
+        entire_graph = VGroup(axes, grid, graphs, legend_entries)
         
         # Final positioning of entire graph
         entire_graph.move_to(ORIGIN)
@@ -137,7 +131,6 @@ class SatisfactionGraph(Scene):
         # Animations
         self.play(ShowCreation(axes))
         self.play(ShowCreation(grid))
-        self.play(*[Write(label) for label in y_labels])
         
         for graph, entry in zip(graphs, legend_entries):
             self.play(ShowCreation(graph), Write(entry), run_time=1)

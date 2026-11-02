@@ -83,7 +83,7 @@ class TetrisAnimation(Scene):
 
         # Create preview box with adjusted position and width
         preview_box = Rectangle(
-            height=6,  # Height for 3 pieces
+            height=2.5,  # Height for 1 piece
             width=3,   # Changed from 4 to 3 (25% reduction)
             color=WHITE,
             stroke_width=2
@@ -98,13 +98,11 @@ class TetrisAnimation(Scene):
         # Initialize preview pieces with adjusted positions
         self.preview_pieces = []
         self.preview_positions = [
-            preview_box.get_center() + UP * 2,    # Top piece
-            preview_box.get_center(),             # Middle piece
-            preview_box.get_center() + DOWN * 2   # Bottom piece
+            preview_box.get_center()             # Single piece at center
         ]
         
         # Initialize queue of next pieces
-        self.piece_queue = [random.choice(list(self.PIECES.keys())) for _ in range(3)]
+        self.piece_queue = [random.choice(list(self.PIECES.keys())) for _ in range(1)]
         self.update_preview()
 
         self.play_round()  # Just play one round at normal speed
@@ -383,11 +381,21 @@ class TetrisAnimation(Scene):
         
         score = 0
         
-        # Prioritize bottom-up filling
-        max_height = max(self.GRID_HEIGHT - y for y, _ in filled_positions)
-        score -= max_height * 100  # Penalize height
+        # Check for gaps in the piece placement
+        min_y = min(y for y, _ in filled_positions)
+        max_y = max(y for y, _ in filled_positions)
+        x_coords = set(x for _, x in filled_positions)
         
-        # Check for complete lines
+        # Heavily penalize gaps within the piece's placement area
+        for x in x_coords:
+            for y in range(min_y, max_y + 1):
+                if (y, x) not in filled_positions:
+                    score -= 10000  # Severe penalty for gaps
+        
+        # Original scoring logic continues...
+        max_height = max(self.GRID_HEIGHT - y for y, _ in filled_positions)
+        score -= max_height * 100
+        
         rows_affected = set(y for y, x in filled_positions)
         complete_lines = 0
         for row in rows_affected:
@@ -396,17 +404,14 @@ class TetrisAnimation(Scene):
                 temp_row[x] = 1
             if all(temp_row):
                 complete_lines += 1
-                score += 10000  # High bonus for completing lines
+                score += 10000
         
-        # Penalize holes heavily
         holes = self.count_holes(filled_positions)
         score -= holes * 5000
         
-        # Encourage piece connections
         connections = self.count_connections(filled_positions)
         score += connections * 100
         
-        # Penalize unevenness
         heights = self.get_column_heights(filled_positions)
         height_diff = self.calculate_height_differences(heights)
         score -= height_diff * 50

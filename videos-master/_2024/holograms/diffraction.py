@@ -1,4 +1,9 @@
 from __future__ import annotations
+import sys
+from pathlib import Path
+
+# Add the videos-master directory to the Python path
+sys.path.append(str(Path(__file__).parent.parent.parent))
 from manim_imports_ext import *
 
 
