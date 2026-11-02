@@ -1,0 +1,12 @@
+# Python environment and caches
+manim_env_311/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Rendered output
+media/
+videos/*.mp4
+
+.DS_Store
