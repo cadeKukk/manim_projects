@@ -8,6 +8,10 @@ Python animation scripts for neural networks, physics, mathematics, and politica
 
 This seven-second GIF comes from the existing [BackpropagationDemo.mp4](media/videos/BackpropagationDemo.mp4), starting at six seconds. The scene source is [backprop.py](backprop.py).
 
+![The text HELLO WORLD! split into six token boxes, each with an arrow down to a token ID, ending on the caption TOKEN IDS READY FOR AI MODEL](docs/demo/tokenization.gif)
+
+The whole 24-second `TokenizationDemo` scene from [AIPRO1.py](AIPRO1.py), rendered in December 2026 with ManimGL 1.7.2: "HELLO WORLD!" is split into tokens (step 1), and each token gets an ID (step 2). The token boundaries and IDs are example values written into the script, not a real tokenizer's output.
+
 ## Stills from twelve scenes
 
 Each picture is one frame of a 1080p render of the script named under it, made in November 2026 with ManimGL 1.7.2 (see [Which scripts render](#which-scripts-render)).
@@ -125,7 +129,7 @@ Every scene below was run with `manimgl <script> <Scene> -w --hd` on ManimGL 1.7
 - [example_scenes.py](example_scenes.py) and [setout.py](setout.py) are two identical copies of an earlier version of ManimGL's [example_scenes.py](https://github.com/3b1b/manim/blob/master/example_scenes.py).
 - `custom_config.yml` starts from ManimGL's default configuration, with a black background, 60 fps and a few default colours changed.
 
-## Recreate the GIF
+## Recreate the GIFs
 
 ```sh
 ffmpeg -ss 6 -i media/videos/BackpropagationDemo.mp4 -t 7 \
@@ -133,4 +137,12 @@ ffmpeg -ss 6 -i media/videos/BackpropagationDemo.mp4 -t 7 \
   docs/demo/backpropagation.gif
 ```
 
-The GIF uses 12 frames per second at 800 pixels wide. The MP4 link above retains the full saved animation.
+The tokenization GIF is made the same way from a fresh render (`manimgl AIPRO1.py TokenizationDemo -w --hd`):
+
+```sh
+ffmpeg -i videos/TokenizationDemo.mp4 \
+  -vf 'fps=12,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=64[p];[s1][p]paletteuse=dither=none' \
+  docs/demo/tokenization.gif
+```
+
+Both GIFs use 12 frames per second at 800 pixels wide. The MP4 link above retains the full saved backpropagation animation.
