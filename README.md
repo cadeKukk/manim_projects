@@ -53,7 +53,7 @@ Manim Community uses a different API. Installing its `manim` package alone will 
 
 ## Which scripts render
 
-Every scene below was run with `manimgl <script> <Scene> -w --hd` on ManimGL 1.7.2 and Python 3.11 (macOS, no TeX installed), each with a 15-minute limit. 35 of the 43 scenes finished.
+Every scene below was run with `manimgl <script> <Scene> -w --hd` on ManimGL 1.7.2 and Python 3.11 (macOS, no TeX installed), each with a 15-minute limit, in November and December 2026. 37 of the 43 scenes finish.
 
 ### Neural networks and AI
 
@@ -96,7 +96,7 @@ Every scene below was run with `manimgl <script> <Scene> -w --hd` on ManimGL 1.7
 | [techno_US.py](techno_US.py) | `SatisfactionGraph` | The same curves without axis numbers | 22 s video |
 | [QR_Test.py](QR_Test.py) | `QRCode` | `qr_code.png` beside a scrolling list of data sources | 45 s video |
 | [regres1.py](regres1.py) | `TechLiteracyRegression` | Regression plot | Stops: needs LaTeX |
-| [police1.py](police1.py) | `PoliceSearch` | Three dots, each with a sight line | Stops: `Create` is not a ManimGL name |
+| [police1.py](police1.py) | `PoliceSearch` | Three dots, each with a sight line, sweeping and turning | 11 s video |
 
 ### Mathematics, physics and games
 
@@ -111,7 +111,7 @@ Every scene below was run with `manimgl <script> <Scene> -w --hd` on ManimGL 1.7
 | [tetris.py](tetris.py) | `TetrisAnimation` | A game of Tetris playing itself | Did not finish in 15 minutes |
 | [tetrisnur.py](tetrisnur.py) | `TetrisAnimation` | The same with a three-piece queue | Did not finish in 15 minutes |
 | [primeset.py](primeset.py) | `RiemannExplanation` | The Riemann hypothesis, step by step | Stops: needs LaTeX |
-| [twinprimes.py](twinprimes.py) | `TwinPrimesHarmonicSeries` | Twin primes and the harmonic series | Stops: `Axes` does not accept `x_length` |
+| [twinprimes.py](twinprimes.py) | `TwinPrimesHarmonicSeries` | 1/N bars for N up to 50, twin primes in red and paired, with a running partial sum | 44 s video |
 
 ### Helper scripts
 
