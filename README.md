@@ -40,14 +40,24 @@ The saved renders let you inspect the work without installing Manim. They are hi
 
 ## Render a scene
 
-Use a new virtual environment instead of the committed `manim_env_311` folder, which contains machine-specific binaries.
+The repository also holds a Python environment (`manim_env_311`), saved renders (`media`) and a copy of 3b1b's videos (`videos-master`): about 31,600 files and 810 MB. You don't need them to render a scene. This clone leaves them out and takes about 9 MB:
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/cadeKukk/manim_projects.git
+cd manim_projects
+git sparse-checkout set --no-cone '/*' '!/manim_env_311/' '!/videos-master/' '!/media/' '!/__pycache__/'
+```
+
+Then make a new virtual environment (the committed one contains machine-specific binaries) and render:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install manimgl numpy scipy
-manimgl backprop.py BackpropagationDemo -w
+python -m pip install manimgl numpy scipy "setuptools<81" "audioop-lts; python_version >= '3.13'"
+manimgl black_box.py BlackBoxAnimation -w
 ```
+
+The last two packages are there because ManimGL 1.7.2 imports `pkg_resources`, which newer Python environments don't include, and depends on `pydub`, which needs the `audioop` module that Python 3.13 removed. These steps were run on macOS with Python 3.11 and 3.14.
 
 `-w` writes the video to `videos/` (set in `custom_config.yml`); add `--hd` for 1080p. Each script's scene class is in the tables below.
 
