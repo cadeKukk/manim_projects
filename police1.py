@@ -24,8 +24,8 @@ class PoliceSearch(Scene):
         
         # Add everything to scene
         self.play(
-            *[Create(officer) for officer in officers],
-            *[Create(viewfinder) for viewfinder in viewfinders]
+            *[ShowCreation(officer) for officer in officers],
+            *[ShowCreation(viewfinder) for viewfinder in viewfinders]
         )
         
         # First movement: sweep across bottom

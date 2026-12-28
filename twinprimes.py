@@ -24,7 +24,6 @@ class TwinPrimesHarmonicSeries(Scene):
         
         # Configuration
         max_n = 50
-        scale_factor = 8.0
         
         # Generate twin primes
         twin_primes = get_twin_primes(max_n)
@@ -43,8 +42,8 @@ class TwinPrimesHarmonicSeries(Scene):
         axes = Axes(
             x_range=[0, max_n + 5, 5],
             y_range=[0, 1.2, 0.2],
-            x_length=12,
-            y_length=6,
+            width=12,
+            height=6,
             axis_config={"color": WHITE},
         )
         axes.shift(DOWN * 0.5)
@@ -64,7 +63,8 @@ class TwinPrimesHarmonicSeries(Scene):
         bar_labels = VGroup()
         
         for n in range(1, max_n + 1):
-            height = harmonic_term(n) * scale_factor
+            # Bar height in the axes' own units, so 1/N lines up with the y-axis
+            height = axes.c2p(0, harmonic_term(n))[1] - axes.c2p(0, 0)[1]
             bar = Rectangle(
                 height=height,
                 width=0.15,
@@ -92,7 +92,8 @@ class TwinPrimesHarmonicSeries(Scene):
                 bar_labels.add(label)
         
         # Animate the creation of bars
-        self.play(Write(Text("BUILDING HARMONIC SERIES...", font="Arial", font_size=24).to_edge(DOWN)))
+        caption = Text("BUILDING HARMONIC SERIES...", font="Arial", font_size=24).next_to(title, DOWN)
+        self.play(Write(caption))
         
         for i, bar in enumerate(bars):
             if i + 1 in twin_prime_numbers:
@@ -104,8 +105,8 @@ class TwinPrimesHarmonicSeries(Scene):
         
         # Highlight twin primes
         twin_prime_text = Text("TWIN PRIMES HIGHLIGHTED IN RED", font="Arial", font_size=24)
-        twin_prime_text.to_edge(DOWN)
-        self.play(Transform(self.mobjects[-1], twin_prime_text))
+        twin_prime_text.next_to(title, DOWN)
+        self.play(Transform(caption, twin_prime_text))
         
         # Add twin prime labels
         self.play(ShowCreation(bar_labels))
@@ -139,8 +140,8 @@ class TwinPrimesHarmonicSeries(Scene):
         
         # Animate twin prime connections
         connection_text = Text("TWIN PRIME PAIRS (DIFFER BY 2)", font="Arial", font_size=24)
-        connection_text.to_edge(DOWN)
-        self.play(Transform(self.mobjects[-1], connection_text))
+        connection_text.next_to(title, DOWN)
+        self.play(Transform(caption, connection_text))
         
         for arrow, label in zip(arrows, pair_labels):
             self.play(ShowCreation(arrow), Write(label), run_time=0.8)
@@ -149,13 +150,13 @@ class TwinPrimesHarmonicSeries(Scene):
         
         # Show harmonic series sum visualization
         sum_text = Text("HARMONIC SERIES: 1 + 1/2 + 1/3 + 1/4 + ...", font="Arial", font_size=20)
-        sum_text.to_edge(DOWN)
-        self.play(Transform(self.mobjects[-1], sum_text))
+        sum_text.next_to(title, DOWN)
+        self.play(Transform(caption, sum_text))
         
         # Create running sum indicator
         running_sum = 0
         sum_value = DecimalNumber(0, num_decimal_places=3, font_size=24)
-        sum_value.to_corner(UR)
+        sum_value.to_corner(UR).shift(DOWN * 0.9)
         sum_label = Text("PARTIAL SUM: ", font="Arial", font_size=24)
         sum_label.next_to(sum_value, LEFT)
         
@@ -175,7 +176,7 @@ class TwinPrimesHarmonicSeries(Scene):
         
         # Final summary
         final_text = Text("TWIN PRIMES WITHIN THE HARMONIC SERIES", font="Arial", font_size=28)
-        final_text.to_edge(DOWN)
-        self.play(Transform(self.mobjects[-1], final_text))
+        final_text.next_to(title, DOWN)
+        self.play(Transform(caption, final_text))
         
         self.wait(3)
