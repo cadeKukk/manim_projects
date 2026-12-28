@@ -11,7 +11,8 @@ class LorenzAttractor(Scene):
             phi=75 * DEGREES,
         )
         frame.scale(0.75)
-        frame.shift(UP * 2)
+        # The attractor sits between z = 0 and z = 5, so centre the view on z = 2.5
+        frame.move_to(OUT * 2.5)
         
         # Lorenz system parameters
         sigma, rho, beta = 10, 28, 8/3

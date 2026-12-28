@@ -92,7 +92,7 @@ class NeuralNetworkScene(Scene):
         self.animate_bars(probabilities, highlight_index=5)
         
         # Get the output layer and filter for neurons only
-        output_neurons = [n for n in network[-1] if isinstance(n, Circle)]
+        output_neurons = [n for n in network[len(self.layers) - 2] if isinstance(n, Circle)]
         print(f"Number of output neurons: {len(output_neurons)}")  # Debug line
         
         highlight_box = Square(side_length=0.3, color=BLUE_A)
@@ -145,7 +145,7 @@ class NeuralNetworkScene(Scene):
         self.animate_bars(probabilities, highlight_index=9)
         
         # Get the output layer and filter for neurons only
-        output_neurons = [n for n in network[-1] if isinstance(n, Circle)]
+        output_neurons = [n for n in network[len(self.layers) - 2] if isinstance(n, Circle)]
         
         # Create highlight box for the number 9 with yellow color
         highlight_box = Square(
@@ -255,7 +255,7 @@ class NeuralNetworkScene(Scene):
                     stroke_width=0.5,
                     stroke_opacity=0.3
                 )
-                square.move_to(np.array([0.1 * i, 0.1 * j, 0]))
+                square.move_to(np.array([0.1 * j, -0.1 * i, 0]))
                 digit.add(square)
         return digit
     
@@ -292,7 +292,7 @@ class NeuralNetworkScene(Scene):
                     stroke_width=0.5,
                     stroke_opacity=0.3
                 )
-                square.move_to(np.array([0.1 * i, 0.1 * j, 0]))
+                square.move_to(np.array([0.1 * j, -0.1 * i, 0]))
                 digit.add(square)
         return digit
     
@@ -328,7 +328,7 @@ class NeuralNetworkScene(Scene):
                     stroke_width=0.5,
                     stroke_opacity=0.3
                 )
-                square.move_to(np.array([0.1 * i, 0.1 * j, 0]))
+                square.move_to(np.array([0.1 * j, -0.1 * i, 0]))
                 digit.add(square)
         return digit
     
@@ -363,7 +363,7 @@ class NeuralNetworkScene(Scene):
                     stroke_width=0.5,
                     stroke_opacity=0.3
                 )
-                square.move_to(np.array([0.1 * i, 0.1 * j, 0]))
+                square.move_to(np.array([0.1 * j, -0.1 * i, 0]))
                 digit.add(square)
         return digit
     

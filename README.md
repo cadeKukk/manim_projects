@@ -12,9 +12,13 @@ This seven-second GIF comes from the existing [BackpropagationDemo.mp4](media/vi
 
 The whole 24-second `TokenizationDemo` scene from [AIPRO1.py](AIPRO1.py), rendered in December 2026 with ManimGL 1.7.2: "HELLO WORLD!" is split into tokens (step 1), and each token gets an ID (step 2). The token boundaries and IDs are example values written into the script, not a real tokenizer's output.
 
+![The Lorenz attractor traced in blue and purple as the camera turns around it](docs/demo/lorenz.gif)
+
+The 62-second `LorenzAttractor` scene from [lorenz.py](lorenz.py), sped up eight times.
+
 ## Stills from twelve scenes
 
-Each picture is one frame of a 1080p render of the script named under it, made in November 2026 with ManimGL 1.7.2 (see [Which scripts render](#which-scripts-render)).
+Each picture is one frame of a 1080p render of the script named under it, made in November 2026 (the digit network in December) with ManimGL 1.7.2 (see [Which scripts render](#which-scripts-render)).
 
 | | | |
 | :---: | :---: | :---: |
@@ -73,8 +77,8 @@ Every scene below was run with `manimgl <script> <Scene> -w --hd` on ManimGL 1.7
 
 | Script | Scene | What it shows | Result |
 | --- | --- | --- | --- |
-| [NurNet.py](NurNet.py) | `NeuralNetworkScene` | Pixel digits passed through a network with a score bar per digit | 82 s video |
-| [NurNetIN.py](NurNetIN.py) | `NeuralNetworkScene` | The same, with the digit's pixels drawn as the input layer | 82 s video |
+| [NurNet.py](NurNet.py) | `NeuralNetworkScene` | Pixel digits passed through a network with a score bar per digit | 84 s video |
+| [NurNetIN.py](NurNetIN.py) | `NeuralNetworkScene` | The same, with the digit's pixels drawn as the input layer | 84 s video |
 | [backprop.py](backprop.py) | `BackpropagationDemo` | Forward and backward passes over a 4-5-3 network, five iterations | 86 s video |
 | [backprop3D.py](backprop3D.py) | `BackpropagationDemo3D` | A variant of the same demo | 93 s video |
 | [backprop_gl_enhanced.py](backprop_gl_enhanced.py) | `BackpropGLVisualization` | A 3-4-2 network with labelled weights, forward pass then backpropagation | 54 s video |
@@ -155,4 +159,12 @@ ffmpeg -i videos/TokenizationDemo.mp4 \
   docs/demo/tokenization.gif
 ```
 
-Both GIFs use 12 frames per second at 800 pixels wide. The MP4 link above retains the full saved backpropagation animation.
+The Lorenz GIF is the whole scene at eight times the speed (`manimgl lorenz.py LorenzAttractor -w --hd`):
+
+```sh
+ffmpeg -i videos/LorenzAttractor.mp4 \
+  -vf 'setpts=PTS/8,fps=8,scale=480:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=16[p];[s1][p]paletteuse=dither=none' \
+  docs/demo/lorenz.gif
+```
+
+The first two GIFs use 12 frames per second at 800 pixels wide; the Lorenz one uses 8 at 480. The MP4 link above retains the full saved backpropagation animation.
